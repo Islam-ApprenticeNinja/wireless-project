@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireless Signal Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-wifi"></i>
+                <h1>Signal<span class="highlight">Scanner</span></h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-tab="home">Wi-Fi</button>
+                <button class="nav-btn" data-tab="bluetooth">Bluetooth</button>
+                <button class="nav-btn" data-tab="spectrum">Spectrum</button>
+                <button class="nav-btn" data-tab="about">About</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Wi-Fi Tab -->
+            <section id="home" class="tab-content active">
+                <div class="scan-controls">
+                    <button id="scan-wifi-btn" class="scan-btn">
+                        <span class="btn-text">Scan Wi-Fi</span>
+                        <span class="btn-icon"><i class="fa-solid fa-radar"></i></span>
+                    </button>
+                    <div id="wifi-status-msg" class="status-msg">Ready to scan</div>
+                </div>
+
+                <div id="wifi-results-grid" class="results-grid">
+                    <!-- Network cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Bluetooth Tab -->
+            <section id="bluetooth" class="tab-content">
+                <div class="scan-controls">
+                    <button id="scan-bt-btn" class="scan-btn">
+                        <span class="btn-text">Scan Bluetooth</span>
+                        <span class="btn-icon"><i class="fa-brands fa-bluetooth-b"></i></span>
+                    </button>
+                    <div id="bt-status-msg" class="status-msg">Ready to scan</div>
+                </div>
+
+                <div id="bt-results-grid" class="results-grid">
+                    <!-- Bluetooth cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Spectrum Tab -->
+            <section id="spectrum" class="tab-content">
+                <div class="chart-container">
+                    <canvas id="spectrumChart"></canvas>
+                </div>
+                <div class="scan-controls" style="margin-top: 2rem;">
+                    <button id="refresh-spectrum-btn" class="scan-btn">
+                        <span class="btn-text">Refresh Spectrum</span>
+                        <span class="btn-icon"><i class="fa-solid fa-sync"></i></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- About Tab -->
+            <section id="about" class="tab-content">
+                <div class="about-card">
+                    <h2>About SignalScanner</h2>
+                    <p>SignalScanner is a powerful utility designed to detect and analyze wireless networks in your
+                        vicinity.</p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-wifi"></i>
+                            <h3>Wi-Fi Scanning</h3>
+                            <p>Detects available Wi-Fi access points with detailed signal metrics.</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-brands fa-bluetooth"></i>
+                            <h3>Bluetooth Scanner</h3>
+                            <p>Identifies nearby Bluetooth Low Energy (BLE) devices.</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-chart-area"></i>
+                            <h3>Spectrum Analyzer</h3>
+                            <p>Visualizes Wi-Fi channel congestion to help optimize your network.</p>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <h3>Technology Stack</h3>
+                        <p>Built with Python (Flask) for the backend and modern HTML5/CSS3/JavaScript for the frontend.
+                            Uses <code>netsh</code> for Windows-native scanning.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
